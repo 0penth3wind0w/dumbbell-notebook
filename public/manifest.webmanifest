@@ -1,0 +1,11 @@
+{
+  "id": "./",
+  "name": "啞鈴練習簿",
+  "short_name": "練習簿",
+  "description": "在家查看 A、B 啞鈴課表與動作教學。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2F3F4",
+  "theme_color": "#F2F3F4"
+}

@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Noto Serif TC Display';
+  src: url('./assets/noto-serif-tc-display.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  font-family: 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--background);
+  font-synthesis: none;
+  --ink: #22272B;
+  --muted: #4C5359;
+  --accent: #42474D;
+  --accent-deep: #30343B;
+  --hero-tint: #D9DEE3;
+  --tint: #E9ECEF;
+  --surface: #FFFFFF;
+  --line: #C6CBD0;
+  --background: #F2F3F4;
+  --anatomy-fill: #F2F3F4;
+  --anatomy-outline: #737A80;
+  --anatomy-detail: #B4BAC0;
+  --display: 'Noto Serif TC Display', 'Songti TC', 'Noto Serif TC', 'PMingLiU', serif;
+  --gutter: clamp(1rem, 5.2vw, 3.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 0; }
+button, input { font: inherit; }
+button { color: inherit; cursor: pointer; }
+button, input, summary { -webkit-tap-highlight-color: transparent; }
+@layer base {
+  h1, h2, h3, p { margin: 0; }
+  ul, ol { margin: 0; }
+}
+img { display: block; max-width: 100%; }
+.shell { width: min(calc(100% - var(--gutter) * 2), 68rem); }
+.content-width { width: min(calc(100% - var(--gutter) * 2), 48rem); }
+.hero h1, .plan-header h2, .library-header h1 { font-family: var(--display); font-weight: 700; }
+.hero-photo { isolation: isolate; }
+
+.plan-choice[aria-pressed="true"] { background: var(--hero-tint); border: 2px solid var(--accent-deep); }
+.plan-choice[aria-pressed="true"] .plan-letter { background: var(--surface); color: var(--accent-deep); }
+.filter-strip button { min-height: 2.1rem; border: 0; border-radius: .375rem; background: var(--surface); padding: .2rem .55rem; color: var(--ink); }
+.filter-strip button[aria-pressed="true"] { background: var(--hero-tint); color: var(--ink); font-weight: 700; }
+.plan-choice strong, .plan-choice small { display: block; }
+.plan-choice strong { font-size: 1.05rem; letter-spacing: .02em; }
+.plan-choice small { color: var(--muted); margin-top: .22rem; line-height: 1.4; }
+.warmup summary { list-style: none; }
+.warmup summary::-webkit-details-marker { display: none; }
+.warmup[open] .warmup-chevron { transform: rotate(180deg); }
+.anatomy-thumbnail { display: inline-grid; place-items: center; width: 2.9rem; height: 3.45rem; border-radius: .25rem; background: var(--tint); }
+.anatomy-thumbnail .body-figure { display: block; width: 1.55rem; height: 2.65rem; }
+.anatomy-figures { display: flex; align-items: end; gap: .65rem; }
+.anatomy-figures > div { display: grid; justify-items: center; color: var(--muted); font-size: .75rem; }
+.anatomy-figures .body-figure { display: block; width: clamp(2.3rem, 11vw, 4rem); height: auto; }
+.body-outline { fill: var(--anatomy-fill); stroke: var(--anatomy-outline); stroke-width: 1.4; }
+.body-landmarks { fill: none; stroke: var(--anatomy-detail); stroke-width: 1; stroke-linecap: round; }
+.body-highlight { fill: var(--accent); }
+.skip-link:not(:focus), .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link:focus { position: fixed; top: .75rem; left: 1rem; z-index: 2; padding: .75rem 1rem; background: var(--surface); color: var(--ink); }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
+.strip-controls button:focus-visible, .exercise-card:focus-visible { outline-offset: -3px; }
+.site-nav button[aria-current] { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: .42em; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.exercise-name { font-size: clamp(1rem, 2.3vw, 1.18rem); font-weight: 750; line-height: 1.4; overflow-wrap: anywhere; }
+.strip-header h3 { font-weight: 700; }
+.step { display: inline-block; min-width: 1.5rem; margin-right: .55rem; color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; font-weight: 700; }
+.exercise-muscle { color: var(--muted); font-size: .8125rem; line-height: 1.42; overflow-wrap: anywhere; }
+@media (hover: hover) {
+  .plan-choice:hover, .exercise-card:hover, .close-button:hover { border-color: var(--accent); }
+  .library-row:hover { background: var(--tint); }
+}
+@media (max-width: 390px) {
+  .exercise-card .dose { max-width: 6.2rem; }
+  .exercise-card-side { min-width: 4.7rem; }
+}
+@media (max-width: 350px) {
+  .exercise-card .anatomy-thumbnail { width: 2.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+html:has(.lesson-dialog[open]) { overflow: hidden; }
